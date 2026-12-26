@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WINGO AI PRO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d1b;color:white;font-family:Arial,sans-serif;padding:20px}
+header{text-align:center;padding:20px;color:#00e5ff;font-size:28px;font-weight:bold}
+.card{background:#151f35;border:1px solid #263d60;border-radius:15px;padding:20px;margin:18px 0}
+h3{color:#00e5ff}
+input,select,button{width:100%;padding:14px;margin:9px 0;border-radius:9px;border:1px solid #496080;font-size:16px}
+input,select{background:#0b1426;color:white}
+button{background:#087cff;color:white;font-weight:bold;border:0}
+.result{text-align:center;font-size:25px;color:#00ff9d;padding:20px}
+.small{color:#aab8d0;font-size:13px}
+</style>
+</head>
+<body>
+<header>⚡ WINGO AI PRO</header>
+
+<div class="card">
+<h3>AI NUMBER ANALYSIS</h3>
+<label>Period Number</label>
+<input id="period" placeholder="Enter Period Number">
+
+<label>Previous Results (comma separated)</label>
+<input id="results" placeholder="1,8,2,6,8,5,3,4,5,4">
+
+<label>Analysis Type</label>
+<select id="type">
+<option>Number Analysis</option>
+<option>Big / Small Analysis</option>
+</select>
+
+<button onclick="analyze()">ANALYZE NOW</button>
+</div>
+
+<div class="card">
+<h3>ANALYSIS RESULT</h3>
+<div class="result" id="output">WAITING...</div>
+<div class="small" id="details">Enter previous results to begin analysis.</div>
+</div>
+
+<div class="card">
+<h3>RESULT HISTORY</h3>
+<div id="history">No analysis yet</div>
+</div>
+
+<script>
+function analyze(){
+let p=document.getElementById('period').value.trim();
+let raw=document.getElementById('results').value;
+let nums=raw.split(',').map(x=>Number(x.trim()));
+if(!p || !raw.trim() || nums.length<3 ||
+nums.some(n=>!Number.isInteger(n)||n<0||n>9)){
+alert("Enter period and at least 3 valid results (0-9)");
+return;
+}
+let counts=Array(10).fill(0);
+nums.forEach(n=>counts[n]++);
+let best=counts.indexOf(Math.max(...counts));
+let big=nums.filter(n=>n>=5).length;
+let small=nums.length-big;
+let type=document.getElementById('type').value;
+let answer=type==="Number Analysis"
+?"Frequent number: "+best
+:(big>small?"BIG":"SMALL");
+document.getElementById('output').innerText=answer;
+document.getElementById('details').innerText=
+"Period: "+p+" | Results analyzed: "+nums.length+
+" | Big: "+big+" | Small: "+small+
+" | Frequency: "+Math.max(...counts);
+document.getElementById('history').innerText=
+"Period "+p+" : "+answer;
+}
+</script>
+</body>
+</html>
